@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Linux (x86_64)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libglfw3-dev libglew-dev libglm-dev
+
+      - name: Build
+        run: make
+
+      - name: Show binary size
+        run: ls -lh firesynth
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: firesynth
+          path: firesynth
